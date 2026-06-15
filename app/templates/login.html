@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="paleta1">
+
+    <div class="login-page">
+
+        <div class="login-visual">
+            <div class="graphic-card livro">📚</div>
+            <div class="graphic-card lapis">✏️</div>
+            <div class="graphic-card calendario">📅</div>
+
+            <h1>Seu plano.<br>Seus estudos.<br><span>Seu futuro.</span></h1>
+            <p>Organize sua rotina e acompanhe seu progresso.</p>
+        </div>
+
+        <div class="login-box">
+
+            <h2>Entrar</h2>
+            <p>Bem-vindo de volta!</p>
+
+            <input type="email" id="email" placeholder="E-mail">
+
+            <div class="senha-box">
+                <input type="password" id="senha" placeholder="Senha">
+                <button type="button" class="btn-senha" onclick="mostrarSenha()">👁️</button>
+            </div>
+
+            <button onclick="login()">
+                Entrar
+            </button>
+
+            <div class="login-links">
+                <a href="/cadastro">Criar conta</a>
+                <a href="/recuperar">Esqueci minha senha</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

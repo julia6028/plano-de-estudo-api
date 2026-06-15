@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="paleta1">
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <h2>📚 Planner</h2>
+
+            <p>Organize seus estudos</p>
+
+            <div class="user-box">
+                👤 <span id="usuario-logado"></span>
+            </div>
+
+            <button onclick="buscarCronogramas()">
+                📋 Meus cronogramas
+            </button>
+
+            <h3>🎨 Paleta</h3>
+
+            <select id="tema" onchange="trocarTema()">
+                <option value="paleta1">Paleta 1</option>
+                <option value="paleta2">Paleta 2</option>
+                <option value="paleta3">Paleta 3</option>
+            </select>
+
+            <button onclick="logout()">
+                🚪 Sair
+            </button>
+
+        </aside>
+
+        <main class="main">
+
+            <section class="hero">
+                <h1>📅 Criar cronograma</h1>
+                <p>
+                    Adicione várias matérias e o sistema dividirá
+                    as horas conforme dificuldade e prioridade.
+                </p>
+            </section>
+
+            <section class="form-card">
+
+                <p id="mensagem-erro" class="erro-texto"></p>
+
+                <div class="input-group">
+                    <input
+                        type="number"
+                        id="horas"
+                        min="1"
+                        max="24"
+                        required
+                    >
+
+                    <label for="horas">
+                        Horas por dia
+                    </label>
+                </div>
+
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="materia"
+                        required
+                    >
+
+                    <label for="materia">
+                        Nome da matéria
+                    </label>
+                </div>
+
+                <div class="input-group">
+                    <input
+                        type="number"
+                        id="dificuldade"
+                        min="1"
+                        max="10"
+                        required
+                    >
+
+                    <label for="dificuldade">
+                        Dificuldade (1 a 10)
+                    </label>
+                </div>
+
+                <div class="input-group">
+                    <input
+                        type="number"
+                        id="prioridade"
+                        min="1"
+                        max="10"
+                        required
+                    >
+
+                    <label for="prioridade">
+                        Prioridade (1 a 10)
+                    </label>
+                </div>
+
+                <button onclick="adicionarMateria()">
+                    ➕ Adicionar matéria
+                </button>
+
+                <div id="materias-adicionadas"></div>
+
+                <button onclick="gerarCronograma()">
+                    ✨ Gerar cronograma
+                </button>
+
+            </section>
+
+            <section class="cronogramas">
+                <div id="resultado"></div>
+                <div id="lista-cronogramas"></div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+    <script>
+        verificarLogin()
+        mostrarUsuario()
+    </script>
+
+</body>
+</html>
